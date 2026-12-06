@@ -4,19 +4,18 @@
 
 ```
 eero-web/
-├─ index.html              메인 화면 + About eero (가로 슬라이드 17p)
+├─ index.html              메인 화면 + About eero (가로 슬라이드 14p)
 ├─ feel-your-time.html     Feel your Time (Time Ownership 카드 만들기)
-├─ card.html               QR로 열리는 카드 저장 페이지 (feel-your-time.html과 같은 폴더에 있어야 해요)
+├─ card.html               QR로 열리는 카드 저장 페이지 (스타일·스크립트 포함 단일 파일) (feel-your-time.html과 같은 폴더에 있어야 해요)
 ├─ css/
 │  ├─ about.css
-│  ├─ feel-your-time.css
-│  └─ card.css
+│  └─ feel-your-time.css
 ├─ js/
 │  ├─ about.js             슬라이드 이동, 하단 원판, 페이지별 애니메이션
 │  ├─ feel-your-time.js    체험 화면 흐름, 슬라이더, 결과 + QR
-│  ├─ card.js              카드 저장 페이지
-│  └─ eero-card.js         메타볼·셰이프 그래픽 엔진 (Feel your Time, card, About 14p 공용)
-├─ embed/                  About 14p 「3가지의 그래픽 모드」 안에 들어가는 그래픽
+│  ├─ fyt-card.js          Feel your Time·card.html용 카드 그래픽 엔진
+│  └─ eero-card.js         About 페이지 메인 카드·12p·13p Time Pulse용 그래픽 엔진
+├─ embed/                  About 12p 「3가지의 그래픽 모드」, 13p 회복 제안, 메인 화면에 들어가는 그래픽
 │  ├─ pulse.html  timeline.html  ring.html
 │  ├─ css/
 │  └─ js/                  *-model.js 데이터 · *-render.js 그리기 · *-settings.js 배경색·밀도 설정
@@ -25,7 +24,7 @@ eero-web/
 
 ## 실행
 
-`index.html`을 더블클릭해서 열면 14p 그래픽과 13p 영상이 막힐 수 있어요. 로컬 서버로 여세요.
+`index.html`을 더블클릭해서 열면 12p·13p 그래픽과 메인 화면 Time Pulse가 막힐 수 있어요. 로컬 서버로 여세요.
 
 ```
 cd eero-web
@@ -36,7 +35,7 @@ python3 -m http.server 8000
 
 ## 링크
 
-- 메인 → About eero: `index.html` 안에서 전환 (`index.html#home`, `index.html#p1` ~ `#p17`)
+- 메인 → About eero: `index.html` 안에서 전환 (`index.html#home`, `index.html#p1` ~ `#p14`)
 - About eero ↔ Feel your Time: `feel-your-time.html`, `index.html#p1`
 - Main 버튼: `index.html#home`
 
@@ -50,3 +49,8 @@ python3 -m http.server 8000
 
 `js/feel-your-time.js` 맨 위 `CONFIG.SHARE_URL`이 비어 있으면 같은 폴더의 `card.html` 주소가 QR에 들어가요.
 휴대폰에서 열려야 하므로, 실제 전시에서는 사이트를 인터넷에 올린 주소로 열어 주세요 (localhost는 휴대폰에서 열리지 않아요).
+
+## 기타
+
+- About 페이지에서 2분 동안 아무 입력이 없으면 메인 화면으로 돌아가요 (`js/about.js`의 `IDLE` 값으로 조절).
+- 하단 원판(태엽)을 누르면 전체 목차가 떠요.

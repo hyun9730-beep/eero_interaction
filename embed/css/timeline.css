@@ -16,8 +16,8 @@ body{padding:0!important;margin:0!important}
   --mute: #666775;
   --track: #E3E4EA;
   --focus: #6A55D6;
-  --ui: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-  --mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --ui: 'articulat-cf', 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'articulat-cf', 'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -258,3 +258,5 @@ input[type=range]::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   .tip, .btn { transition: none; }
 }
+
+.stage,.stage-wrap{background:transparent!important}

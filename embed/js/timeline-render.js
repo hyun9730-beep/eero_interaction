@@ -402,7 +402,7 @@
         drawOff.fill(0);
         gl.uniform1fv(loc.uOn, drawMask);
         gl.uniform1fv(loc.uYOff, drawOff);
-        gl.uniform1f(loc.uTrans, 0);
+        gl.uniform1f(loc.uTrans, 1); // transparent: the About page gradient shows through
         var hb = Math.max(2 * L.g, 4 * L.rg);
         gl.uniform2f(loc.uBand, L.yC - hb - pad, L.yC + hb + pad);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -430,7 +430,7 @@
       actx.stroke();
     }
 
-    actx.font = '500 11px "articulat-cf", "DM Mono", ui-monospace, Menlo, Consolas, monospace';
+    actx.font = '500 11px "articulat-cf", "Instrument Sans", system-ui, sans-serif';
     actx.textAlign = 'center';
     actx.textBaseline = 'top';
     for (var tau = Math.ceil((t0 - 1e-6) / 2) * 2; tau <= t0 + 24 + 1e-6; tau += 2) {
@@ -457,7 +457,7 @@
     // Lane keys in the left margin.
     actx.textAlign = 'left';
     actx.textBaseline = 'middle';
-    actx.font = '500 10px "articulat-cf", "DM Mono", ui-monospace, Menlo, Consolas, monospace';
+    actx.font = '500 10px "articulat-cf", "Instrument Sans", system-ui, sans-serif';
     for (var k = 0; k < N; k++) {
       var ky = L.yC + (k - 2) * L.g;
       actx.globalAlpha = 0; // lane labels (dot + A–E) hidden on the About page
@@ -568,7 +568,7 @@
   function planeTicks(c2) {
     c2.setTransform(dpr, 0, 0, dpr, 0, 0);
     var t0 = S.t0, x1 = L.x0 + L.plotW, hy = planeH;
-    c2.font = '500 11px "articulat-cf", "DM Mono", ui-monospace, Menlo, Consolas, monospace';
+    c2.font = '500 11px "articulat-cf", "Instrument Sans", system-ui, sans-serif';
     c2.textAlign = 'center';
     c2.textBaseline = 'alphabetic';
     c2.strokeStyle = '#9A9BA7';

@@ -42,9 +42,9 @@ python3 -m http.server 8000
 
 ## 서체
 
-- 국문·기본: Asta Sans (Google Fonts)
-- 시간·요일 라벨 등: Articulat CF (Adobe Fonts 키트 `uhj0jka`)
-  → 올릴 도메인을 Adobe Fonts 웹 프로젝트에 등록해야 Articulat이 표시돼요. 등록 전에는 대체 서체로 보여요.
+- 영문: Articulat CF (Adobe Fonts 키트 `uhj0jka`) — 모든 페이지의 서체 지정이 `'articulat-cf'`로 시작해요
+- 국문: Asta Sans (Google Fonts) — Articulat에 한글이 없어서 한글은 자동으로 Asta Sans로 표시돼요
+- 올릴 도메인을 Adobe Fonts 웹 프로젝트(키트 uhj0jka)에 등록해야 Articulat이 표시돼요. 등록 전에는 영문도 Asta Sans로 보여요.
 
 ## QR
 

@@ -148,7 +148,7 @@
     'vec3 toSRGB(vec3 c) { c = clamp(c, 0.0, 1.0); vec3 lo = c * 12.92; vec3 hi = 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055; return mix(hi, lo, step(c, vec3(0.0031308))); }',
     'void main() {',
     '  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr;',
-    '  vec4 bg = vec4(uBg, 1.0);',
+    '  vec4 bg = vec4(0.0);',
     '  int cx = clamp(int(p.x / uCS), 0, uGX - 1);', '  int cy = clamp(int(p.y / uCS), 0, uGY - 1);', '  int cell = cy * uGX + cx;',
     '  float Wr = 1.0 - 1.0 / (uK * uK); Wr *= Wr;',
     '  float F = 0.0; vec2 G = vec2(0.0); vec3 labSum = vec3(0.0); float chromaSum = 0.0; float wSum = 0.0; float rSum = 0.0;',
@@ -166,7 +166,7 @@
     '    float f = (r * r / d2) * q * q / Wr;',
     '    F += f;',
     '    G -= ((r * r / Wr) * (2.0 * q * q / (d2 * d2) + 4.0 * q / (d2 * Rc * Rc))) * v;',
-    '    float w = pow(f, 0.7);',
+    '    float w = pow(f, 1.6) * exp(clamp(0.09 * (d.y - p.y), -8.0, 8.0));',
     '    float t = dot(v, LIGHT) / (r * 1.2 + 0.5);',
     '    float kk = 0.5 - 0.5 * t / (1.0 + abs(t));',
     '    vec3 lab = uLab[k]; lab.x -= 0.06 * kk; lab.yz *= 1.0 + 0.14 * kk;',
@@ -194,7 +194,7 @@
     '  float aaE = uGrad > 0.5 ? max(uAA, uSoftG * rSum / wSum) : uAA;',
     '  float a = smoothstep(-aaE, aaE, sd);',
     '  if (uGrad > 0.5) a = a * a * (3.0 - 2.0 * a);',
-    '  outColor = vec4(mix(uBg, rgb, a), 1.0);',
+    '  outColor = vec4(rgb * a, a);',
     '}'
   ].join('\n');
   var gl = null, prog = null, loc = {}, texB, texL;
@@ -214,7 +214,7 @@
     return t;
   }
   function initGL() {
-    gl = canvas.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+    gl = canvas.getContext('webgl2', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
     if (!gl) return false;
     try {
       prog = gl.createProgram();
@@ -306,6 +306,21 @@
         orbs.push([p[0], p[1], r * sc * p[2], k]);
       }
     }
+    // (Feel your Time 과 동일) 큰 입자 안쪽·바로 옆의 작은 입자는 그 뒤에 가려진 것으로 보고 숨김
+    (function () {
+      var keep = [], n = orbs.length, a, c;
+      for (a = 0; a < n; a++) {
+        var oa = orbs[a], hid = false;
+        for (c = 0; c < n && !hid; c++) {
+          var ob = orbs[c];
+          if (c === a || ob[2] < 2.6 * oa[2]) continue;
+          var ex = ob[0] - oa[0], ey = ob[1] - oa[1], rr = 1.7 * ob[2];
+          if (ex * ex + ey * ey < rr * rr) hid = true;
+        }
+        if (!hid) keep.push(oa);
+      }
+      orbs.length = 0; for (a = 0; a < keep.length; a++) orbs.push(keep[a]);
+    })();
     var K = Math.max(P.merge.x, 1.6);
     if (gl && !gl.isContextLost()) {
       var cs = Math.max(24, Math.ceil(Math.sqrt(cw * ch / 1900))), GX = Math.ceil(cw / cs), GY = Math.ceil(ch / cs);
@@ -335,7 +350,7 @@
     }
     // day labels on the overlay
     actx.setTransform(dpr, 0, 0, dpr, 0, 0); actx.clearRect(0, 0, cw, ch);
-    actx.font = '500 11px "articulat-cf", "DM Mono", ui-monospace, Menlo, Consolas, monospace'; actx.textAlign = 'center'; actx.textBaseline = 'middle';
+    actx.font = '500 11px "articulat-cf", "Instrument Sans", system-ui, sans-serif'; actx.textAlign = 'center'; actx.textBaseline = 'middle';
     var depthMax = R0 * cosE || 1;
     for (var d = 0; d < 7; d++) {
       var t0 = TAU * d / 7 + VIEW.spin, a0 = proj(t0, R0 - 46 * thick - 8), a1 = proj(t0, R0 + 46 * thick + 8);
@@ -345,7 +360,7 @@
       actx.globalAlpha = clamp(0.45 + 0.55 * (pl[3] / depthMax * 0.5 + 0.5), 0.35, 1);
       actx.fillStyle = AX.text; actx.fillText(DAYS[d], pl[0], pl[1]);
     }
-    actx.globalAlpha = 0.9; actx.font = '500 12px "articulat-cf", "DM Mono", ui-monospace, Menlo, Consolas, monospace';
+    actx.globalAlpha = 0.9; actx.font = '500 12px "articulat-cf", "Instrument Sans", system-ui, sans-serif';
     var front = ((Math.PI / 2 - VIEW.spin) / TAU % 1 + 1) % 1, di = Math.floor(front * 7) % 7, cc = proj(0, 0);
     actx.fillText(DAYS[di], cc[0], cc[1]); actx.globalAlpha = 1;
   }

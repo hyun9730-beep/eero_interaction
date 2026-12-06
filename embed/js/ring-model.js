@@ -95,6 +95,8 @@ var MODEL = (function () {
         cf[p] = CF[shapeOf[k]];
         hx[p] = px[p] = xs[j];
         var hA = h3(jj, k, S.seed), hB = mix < 1 ? h3(jj, k, S.seedPrev) : hA;
+        // About page: shrink about 40% of the particles so the ring reads calmer
+        if (h3(jj + 101, k + 7, S.seed) < 0.4) rr[p] *= 0.45;
         yy[p] = yC + ((hB + (hA - hB) * mix) * 2 - 1) * ampl;
       }
     }

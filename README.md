@@ -71,3 +71,9 @@ python3 -m http.server 8000
   - 부드러운 그래픽이라 화면상 차이는 거의 없어요.
 - 다른 기기에서도 주소 끝에 `?lite`를 붙이면 가벼운 모드로 열려요. (예: `.../index.html?lite`)
 - 자동으로 켜진 걸 끄려면 `?nolite`를 붙이세요.
+
+## 메인 ↔ About / Feel your Time 이동 속도
+
+- 메인 화면에 있는 동안 Feel your Time 파일을 미리 받아 둬요 (prefetch).
+- Feel your Time의 외부 스크립트(QR 코드)가 페이지 표시를 막지 않도록 `defer`로 불러와요.
+- 메인 ↔ About 전환 때 화면 전체가 바뀌는 큰 레이어는 그래픽 카드에서 미리 준비해 둬요 (`will-change`).

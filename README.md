@@ -4,7 +4,7 @@
 
 ```
 eero-web/
-├─ index.html              메인 화면 + About eero (가로 슬라이드 14p)
+├─ index.html              메인 화면 + About eero (가로 슬라이드 15p)
 ├─ feel-your-time.html     Feel your Time (Time Ownership 카드 만들기)
 ├─ card.html               QR로 열리는 카드 저장 페이지 (스타일·스크립트 포함 단일 파일) (feel-your-time.html과 같은 폴더에 있어야 해요)
 ├─ css/
